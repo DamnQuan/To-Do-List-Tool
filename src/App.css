@@ -1,0 +1,988 @@
+/* 背景样式 */
+.app-container {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 渐变背景 */
+.bg-gradient1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient2 {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.bg-gradient3 {
+  background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+.bg-gradient4 {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+/* 抽象图案背景 */
+.bg-abstract1 {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background-image: radial-gradient(circle at 10% 20%, rgba(255, 231, 183, 0.2) 0%, rgba(255, 198, 231, 0.2) 90%);
+}
+
+.bg-abstract2 {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  background-image: 
+    radial-gradient(circle at 30% 40%, rgba(52, 152, 219, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(155, 89, 182, 0.2) 0%, transparent 50%);
+}
+
+/* 深色模式背景调整 */
+.dark .bg-gradient1,
+.dark .bg-gradient2,
+.dark .bg-gradient3,
+.dark .bg-gradient4 {
+  filter: brightness(0.7) contrast(1.2);
+}
+
+.dark .bg-abstract1,
+.dark .bg-abstract2 {
+  filter: brightness(0.5) contrast(1.2);
+}
+
+/* 应用容器 */
+.todo-app-container {
+  max-width: 600px;
+  margin: 0 auto;
+  perspective: 1000px;
+}
+
+/* 主容器样式 */
+.todo-app {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  transition: all 0.3s ease;
+  transform: translateY(0);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: slideInUp 0.5s ease-out;
+}
+
+/* 深色模式 */
+.dark .todo-app {
+  background-color: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 应用头部 */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* 标题样式 */
+.app-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+  background: linear-gradient(45deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: all 0.3s ease;
+}
+
+.dark .app-title {
+  background: linear-gradient(45deg, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 主题控制 */
+.theme-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* 主题切换按钮 */
+.theme-toggle,
+.settings-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dark .theme-toggle,
+.dark .settings-button {
+  background-color: #334155;
+  color: #f1f5f9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle:hover,
+.settings-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dark .theme-toggle:hover,
+.dark .settings-button:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.theme-toggle:active,
+.settings-button:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* 输入框容器 */
+.todo-input-container {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+/* 输入框样式 */
+.todo-input {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: #ffffff;
+  color: #1e293b;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.dark .todo-input {
+  background-color: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.todo-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  transform: translateY(-1px);
+}
+
+.dark .todo-input:focus {
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.todo-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.dark .todo-input::placeholder {
+  color: #64748b;
+}
+
+/* 添加按钮 */
+.add-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  white-space: nowrap;
+}
+
+.add-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+}
+
+.add-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.add-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.add-icon {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* 任务列表 */
+.todo-list {
+  margin-bottom: 1.5rem;
+  min-height: 100px;
+}
+
+/* 空任务提示 */
+.empty-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #94a3b8;
+  gap: 1rem;
+}
+
+.dark .empty-message {
+  color: #64748b;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  opacity: 0.7;
+  animation: bounce 2s infinite;
+}
+
+.empty-message p {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.empty-message small {
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+/* 任务项容器 */
+.todo-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* 任务项 */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background-color: #ffffff;
+  transition: all 0.3s ease;
+  border: 1px solid #e2e8f0;
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .todo-item {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.todo-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.dark .todo-item:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.todo-item:hover::before {
+  opacity: 1;
+}
+
+.todo-item.completed {
+  background-color: #f8fafc;
+}
+
+.dark .todo-item.completed {
+  background-color: #0f172a;
+}
+
+/* 任务内容 */
+.todo-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 1rem;
+}
+
+/* 复选框 */
+.todo-checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+  accent-color: #3b82f6;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.dark .todo-checkbox {
+  border-color: #334155;
+}
+
+.todo-checkbox:hover {
+  transform: scale(1.1);
+}
+
+.todo-checkbox:checked {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* 任务文本 */
+.todo-text {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #1e293b;
+  transition: all 0.3s ease;
+  word-break: break-word;
+}
+
+.dark .todo-text {
+  color: #f8fafc;
+}
+
+/* 完成的任务 */
+.todo-text.completed {
+  text-decoration: line-through;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.dark .todo-text.completed {
+  color: #64748b;
+}
+
+/* 任务操作 */
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* 完成标记 */
+.completed-badge {
+  width: 20px;
+  height: 20px;
+  background-color: #10b981;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+/* 删除按钮 */
+.delete-button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background-color: transparent;
+  color: #ef4444;
+  font-size: 1.125rem;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+
+.delete-button:hover {
+  background-color: #fee2e2;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.dark .delete-button:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* 底部控制栏 */
+.todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.875rem;
+  color: #64748b;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dark .todo-footer {
+  border-top-color: #334155;
+  color: #94a3b8;
+}
+
+/* 任务计数 */
+.todo-count {
+  font-weight: 600;
+  color: #3b82f6;
+  transition: all 0.3s ease;
+}
+
+.dark .todo-count {
+  color: #60a5fa;
+}
+
+/* 过滤按钮容器 */
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+  background-color: #f1f5f9;
+  padding: 0.25rem;
+  border-radius: 10px;
+}
+
+.dark .filter-buttons {
+  background-color: #334155;
+}
+
+/* 过滤按钮 */
+.filter-buttons button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background-color: transparent;
+  color: #64748b;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+  font-weight: 500;
+  min-width: 60px;
+}
+
+.dark .filter-buttons button {
+  color: #94a3b8;
+}
+
+.filter-buttons button:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.dark .filter-buttons button:hover {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.filter-buttons button.active {
+  background-color: #3b82f6;
+  color: white;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.dark .filter-buttons button.active {
+  background-color: #2563eb;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+}
+
+/* 清除按钮 */
+.clear-button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  color: #64748b;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.dark .clear-button {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+.clear-button:hover {
+  background-color: #fee2e2;
+  color: #ef4444;
+  border-color: #fecaca;
+  transform: translateY(-1px);
+}
+
+.dark .clear-button:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+/* 设置面板 */
+.settings-panel {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 350px;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.dark .settings-panel {
+  background-color: rgba(15, 23, 42, 0.95);
+  border-left-color: #334155;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+}
+
+.settings-panel.open {
+  right: 0;
+}
+
+/* 设置面板头部 */
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dark .settings-header {
+  border-bottom-color: #334155;
+}
+
+.settings-header h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin: 0;
+}
+
+.dark .settings-header h3 {
+  color: #f8fafc;
+}
+
+/* 关闭设置按钮 */
+.close-settings {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.dark .close-settings {
+  background-color: #334155;
+  color: #f1f5f9;
+}
+
+.close-settings:hover {
+  background-color: #e2e8f0;
+  transform: scale(1.1);
+}
+
+.dark .close-settings:hover {
+  background-color: #475569;
+}
+
+/* 设置内容 */
+.settings-content {
+  padding: 1.5rem;
+  flex: 1;
+}
+
+/* 设置组 */
+.setting-group {
+  margin-bottom: 2rem;
+}
+
+/* 设置标签 */
+.setting-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.75rem;
+}
+
+.dark .setting-label {
+  color: #e2e8f0;
+}
+
+/* 背景选项 */
+.background-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+/* 背景选项项 */
+.background-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+}
+
+.dark .background-option {
+  border-color: #334155;
+  background-color: #1e293b;
+}
+
+.background-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #3b82f6;
+}
+
+.dark .background-option:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.background-option.active {
+  border-color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.05);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.dark .background-option.active {
+  background-color: rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+/* 预览 */
+.preview {
+  width: 60px;
+  height: 40px;
+  border-radius: 8px;
+  margin-bottom: 0.25rem;
+}
+
+.preview-gradient1 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.preview-gradient2 {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.preview-gradient3 {
+  background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+}
+
+.preview-gradient4 {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+}
+
+.preview-abstract1 {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background-image: radial-gradient(circle at 30% 40%, rgba(255, 231, 183, 0.3) 0%, transparent 50%);
+}
+
+.preview-abstract2 {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  background-image: 
+    radial-gradient(circle at 30% 40%, rgba(52, 152, 219, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(155, 89, 182, 0.3) 0%, transparent 50%);
+}
+
+/* 背景选项文字 */
+.background-option span {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.dark .background-option span {
+  color: #94a3b8;
+}
+
+/* 透明度滑块 */
+.opacity-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: all 0.3s ease;
+}
+
+.dark .opacity-slider {
+  background: #334155;
+}
+
+.opacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+.opacity-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.opacity-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+.opacity-slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+/* 设置遮罩 */
+.settings-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+.settings-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .app-header {
+    justify-content: center;
+  }
+
+  .app-title {
+    font-size: 1.75rem;
+    text-align: center;
+    flex: 1;
+  }
+
+  .todo-app {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+
+  .todo-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .filter-buttons {
+    justify-content: center;
+  }
+
+  .clear-button {
+    width: 100%;
+  }
+
+  .settings-panel {
+    width: 100%;
+    right: -100%;
+  }
+
+  .background-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 1rem 0.5rem;
+  }
+
+  .todo-app {
+    padding: 1.25rem;
+    margin: 0 0.5rem;
+  }
+
+  .todo-input-container {
+    flex-direction: column;
+  }
+
+  .add-button {
+    justify-content: center;
+  }
+}
+
+/* 动画效果 */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotateX(10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 任务项动画 */
+.todo-item {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 为设置面板添加JavaScript功能 */
+/* 这些功能会在组件挂载后通过DOM操作实现 */
+/* 设置面板开关功能 */
+.todo-app-container::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 添加滚动条样式 */
+.settings-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.settings-panel::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.dark .settings-panel::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+.settings-panel::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.dark .settings-panel::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.settings-panel::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark .settings-panel::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
